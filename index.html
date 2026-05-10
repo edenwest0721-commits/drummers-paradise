@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drummers Paradise — Every Stage. Every Style.</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">Drummers Paradise</a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+      </ul>
+      <a href="cart.html" class="nav-cart">Cart <span class="cart-badge" id="cart-badge">0</span></a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">New Arrivals 2025</p>
+      <h1 class="hero-heading">Every Stage.<br>Every Style.</h1>
+      <p class="hero-sub">The complete drum shop — from your first kit to your best performance.</p>
+      <a href="products.html" class="btn btn-primary">Shop All Gear</a>
+    </div>
+  </section>
+
+  <section class="featured">
+    <div class="container">
+      <h2 class="section-title">Featured Products</h2>
+      <div class="product-grid" id="featured-grid"></div>
+    </div>
+  </section>
+
+  <section class="brand-story">
+    <div class="container brand-story-inner">
+      <h2 class="section-title">Our Story</h2>
+      <p class="brand-story-text">Drummers Paradise was built for every drummer — from the kid setting up their first kit to the touring professional dialing in their sound. We carry the world's best brands, offer honest advice, and believe the right gear makes every beat count.</p>
+    </div>
+  </section>
+
+  <section class="newsletter">
+    <div class="container newsletter-inner">
+      <h2 class="section-title">Stay in the Loop</h2>
+      <p class="newsletter-sub">New arrivals, exclusive deals, and drumming tips — straight to your inbox.</p>
+      <form class="newsletter-form" onsubmit="return false;">
+        <label for="newsletter-email" class="sr-only">Email address</label>
+        <input type="email" id="newsletter-email" class="newsletter-input" placeholder="Your email address">
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; 2025 Drummers Paradise. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="data/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/nav.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const FEATURED = ['pearl-export-exx', 'zildjian-a-custom-ride', 'dw-9000-hihat-stand', 'roland-spd-sx'];
+    const grid = document.getElementById('featured-grid');
+    FEATURED.forEach(id => {
+      const p = window.PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      const a = document.createElement('a');
+      a.href = 'product.html?id=' + p.id;
+      a.className = 'product-card';
+      a.innerHTML =
+        '<div class="product-card__image"><img src="' + p.image + '" alt="' + p.name + '" loading="lazy"></div>' +
+        '<p class="product-card__name">' + p.name + '</p>' +
+        '<p class="product-card__price">$' + p.price.toLocaleString() + '</p>';
+      grid.appendChild(a);
+    });
+  });
+</script>
+</body>
+</html>

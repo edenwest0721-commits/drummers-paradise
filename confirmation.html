@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmed — Drummers Paradise</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">Drummers Paradise</a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+      </ul>
+      <a href="cart.html" class="nav-cart">Cart <span class="cart-badge" id="cart-badge">0</span></a>
+    </div>
+  </nav>
+</header>
+
+<main class="container main-content">
+  <div id="confirmation-content" class="confirmation"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="container"><p>&copy; 2025 Drummers Paradise. All rights reserved.</p></div>
+</footer>
+
+<script src="data/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/nav.js"></script>
+<script>
+  function esc(s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const order = JSON.parse(localStorage.getItem('dp_last_order') || 'null');
+    const el = document.getElementById('confirmation-content');
+
+    if (!order) {
+      el.innerHTML = '<p class="confirmation-empty">No order found. <a href="index.html">Return to home</a></p>';
+      return;
+    }
+
+    el.innerHTML =
+      '<div class="confirmation-header">' +
+        '<h2 class="confirmation-thanks">Thank you, ' + esc(order.customer.name) + '!</h2>' +
+        '<p class="confirmation-order-num">Order #' + order.orderNumber + ' &bull; ' + order.date + '</p>' +
+        '<p class="confirmation-email">A confirmation will be sent to ' + esc(order.customer.email) + '</p>' +
+      '</div>' +
+      '<div class="confirmation-items">' +
+        order.items.map(item =>
+          '<div class="confirmation-row">' +
+            '<img class="confirmation-row__img" src="' + item.image + '" alt="' + item.name + '">' +
+            '<div>' +
+              '<p class="confirmation-row__name">' + item.name + '</p>' +
+              '<p class="confirmation-row__meta">' + item.size + ' &times; ' + item.quantity + '</p>' +
+            '</div>' +
+            '<p class="confirmation-row__price">$' + (item.price * item.quantity).toLocaleString() + '</p>' +
+          '</div>'
+        ).join('') +
+      '</div>' +
+      '<div class="confirmation-total"><strong>Total Paid</strong><strong>$' + order.total.toLocaleString() + '</strong></div>' +
+      '<a href="index.html" class="btn btn-primary">Continue Shopping</a>';
+  });
+</script>
+</body>
+</html>
