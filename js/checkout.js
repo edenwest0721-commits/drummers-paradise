@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     localStorage.setItem('dp_last_order', JSON.stringify(order));
-    localStorage.removeItem('dp_cart');
+    localStorage.removeItem(CART_KEY);
     window.location.href = 'confirmation.html';
   });
 });

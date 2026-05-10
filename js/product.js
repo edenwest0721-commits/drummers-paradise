@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
         '<div class="size-options" id="size-options">' +
           product.sizes.map(s =>
             '<button type="button" class="size-btn' + (autoSelect ? ' size-btn--selected' : '') + '"' +
-            (autoSelect ? ' disabled aria-pressed="true"' : '') +
+            (autoSelect ? ' disabled aria-pressed="true"' : ' aria-pressed="false"') +
             ' data-size="' + s + '">' + s + '</button>'
           ).join('') +
         '</div>' +
@@ -37,8 +37,12 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!autoSelect) {
     document.querySelectorAll('.size-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('size-btn--selected'));
+        document.querySelectorAll('.size-btn').forEach(b => {
+          b.classList.remove('size-btn--selected');
+          b.setAttribute('aria-pressed', 'false');
+        });
         btn.classList.add('size-btn--selected');
+        btn.setAttribute('aria-pressed', 'true');
         selectedSize = btn.dataset.size;
         document.getElementById('size-error').textContent = '';
       });
